@@ -1,0 +1,301 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "accountType": { "type": "string", "enum": ["donor", "patient", "hospital"] },
+        "preferredLanguage": { "type": "string", "enum": ["so", "en"] },
+        "countryCode": { "type": "string" },
+        "regionId": { "type": "string" },
+        "cityId": { "type": "string" },
+        "districtId": { "type": "string" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "deletion_requested"] },
+        "showDisplayName": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "accountType", "preferredLanguage", "accountStatus", "showDisplayName", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator membership record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "adminLevel": { "type": "string", "enum": ["moderator", "operations", "super_admin"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "adminLevel", "active", "createdAt", "updatedAt"]
+    },
+    "DonorProfile": {
+      "title": "DonorProfile",
+      "description": "Private full donor registration and eligibility record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "countryCode": { "type": "string" },
+        "regionId": { "type": "string" },
+        "cityId": { "type": "string" },
+        "districtId": { "type": "string" },
+        "ageYears": { "type": "integer" },
+        "eligibilityNotes": { "type": "string" },
+        "lastDonationDate": { "type": "string" },
+        "availabilityStatus": { "type": "string", "enum": ["available", "busy", "temporarily_unavailable"] },
+        "consentActive": { "type": "boolean" },
+        "shareContactAfterAccept": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "totalDonations": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "bloodGroup", "countryCode", "regionId", "cityId", "availabilityStatus", "consentActive", "shareContactAfterAccept", "verified", "totalDonations", "createdAt", "updatedAt"]
+    },
+    "DonorDirectoryEntry": {
+      "title": "DonorDirectoryEntry",
+      "description": "Privacy-safe public donor discovery index without contact PII",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "countryCode": { "type": "string" },
+        "regionId": { "type": "string" },
+        "cityId": { "type": "string" },
+        "districtId": { "type": "string" },
+        "availabilityStatus": { "type": "string", "enum": ["available", "busy", "temporarily_unavailable"] },
+        "verified": { "type": "boolean" },
+        "consentActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "bloodGroup", "countryCode", "regionId", "cityId", "availabilityStatus", "verified", "consentActive", "updatedAt"]
+    },
+    "Hospital": {
+      "title": "Hospital",
+      "description": "Hospital and healthcare facility directory and portal record",
+      "type": "object",
+      "properties": {
+        "ownerUserId": { "type": "string" },
+        "name": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "regionId": { "type": "string" },
+        "cityId": { "type": "string" },
+        "districtId": { "type": "string" },
+        "address": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "under_review", "verified", "rejected", "suspended"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUserId", "name", "contactPerson", "phone", "countryCode", "regionId", "cityId", "address", "verificationStatus", "active", "createdAt", "updatedAt"]
+    },
+    "BloodRequest": {
+      "title": "BloodRequest",
+      "description": "Emergency blood request with masked contact hint for safe discovery",
+      "type": "object",
+      "properties": {
+        "requesterUserId": { "type": "string" },
+        "hospitalId": { "type": "string" },
+        "patientDisplayName": { "type": "string" },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "unitsRequired": { "type": "integer" },
+        "facilityName": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "regionId": { "type": "string" },
+        "cityId": { "type": "string" },
+        "districtId": { "type": "string" },
+        "contactHint": { "type": "string" },
+        "urgencyLevel": { "type": "string", "enum": ["critical", "urgent", "normal"] },
+        "requiredDate": { "type": "string" },
+        "additionalInfo": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "approved", "matching_donors_notified", "donor_responded", "fulfilled", "cancelled", "rejected"] },
+        "activeMatch": { "type": "boolean" },
+        "reviewNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterUserId", "patientDisplayName", "bloodGroup", "unitsRequired", "facilityName", "countryCode", "regionId", "cityId", "contactHint", "urgencyLevel", "requiredDate", "status", "activeMatch", "createdAt", "updatedAt"]
+    },
+    "RequestPrivateContact": {
+      "title": "RequestPrivateContact",
+      "description": "Isolated private contact phone for an emergency blood request",
+      "type": "object",
+      "properties": {
+        "requesterUserId": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterUserId", "contactPhone", "updatedAt"]
+    },
+    "DonorResponse": {
+      "title": "DonorResponse",
+      "description": "Donor acceptance or decline response to a blood request",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string" },
+        "requesterUserId": { "type": "string" },
+        "donorUserId": { "type": "string" },
+        "donorDisplayName": { "type": "string" },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "responseStatus": { "type": "string", "enum": ["accepted", "declined", "completed"] },
+        "message": { "type": "string" },
+        "consentShareContact": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "requesterUserId", "donorUserId", "donorDisplayName", "bloodGroup", "responseStatus", "consentShareContact", "createdAt", "updatedAt"]
+    },
+    "DonationRecord": {
+      "title": "DonationRecord",
+      "description": "Personal blood donation history entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "facilityName": { "type": "string" },
+        "cityName": { "type": "string" },
+        "donationDate": { "type": "string" },
+        "unitsDonated": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bloodGroup", "facilityName", "cityName", "donationDate", "unitsDonated", "verified", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "User-scoped bilingual notification record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["emergency_request", "matching_blood_alert", "donor_response", "request_approved", "request_rejected", "request_status_update", "hospital_verification", "security_alert"] },
+        "titleSo": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "bodySo": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "relatedId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "titleSo", "titleEn", "bodySo", "bodyEn", "read", "createdAt"]
+    },
+    "ReportItem": {
+      "title": "ReportItem",
+      "description": "Suspicious activity or fraud report submitted by a user",
+      "type": "object",
+      "properties": {
+        "reporterUserId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["user", "donor", "hospital", "blood_request"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "investigating", "resolved", "dismissed"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUserId", "targetType", "targetId", "reason", "description", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only administrative audit log",
+      "type": "object",
+      "properties": {
+        "actorUserId": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUserId", "action", "entityType", "entityId", "summary", "createdAt"]
+    },
+    "LocationEntry": {
+      "title": "LocationEntry",
+      "description": "Admin-managed geographical location entry for Somalia and Somaliland",
+      "type": "object",
+      "properties": {
+        "countryCode": { "type": "string", "enum": ["SO", "SL"] },
+        "level": { "type": "string", "enum": ["region", "city", "district"] },
+        "parentId": { "type": "string" },
+        "nameSo": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["countryCode", "level", "nameSo", "nameEn", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Per-user bilingual notifications"
+    },
+    "/users/{userId}/donation_history/{recordId}": {
+      "schema": { "$ref": "#/entities/DonationRecord" },
+      "description": "Per-user blood donation history"
+    },
+    "/admin_users/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin role assignments"
+    },
+    "/donor_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/DonorProfile" },
+      "description": "Private full donor profiles containing contact PII"
+    },
+    "/donor_directory/{userId}": {
+      "schema": { "$ref": "#/entities/DonorDirectoryEntry" },
+      "description": "Privacy-safe searchable donor index"
+    },
+    "/hospitals/{hospitalId}": {
+      "schema": { "$ref": "#/entities/Hospital" },
+      "description": "Hospital directory and verification records"
+    },
+    "/blood_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/BloodRequest" },
+      "description": "Emergency blood request workflow records"
+    },
+    "/blood_requests/{requestId}/private/contact": {
+      "schema": { "$ref": "#/entities/RequestPrivateContact" },
+      "description": "Isolated private phone number for request owner and admins"
+    },
+    "/donor_responses/{responseId}": {
+      "schema": { "$ref": "#/entities/DonorResponse" },
+      "description": "Donor responses to emergency blood requests"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportItem" },
+      "description": "Suspicious activity reports"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log records"
+    },
+    "/locations/{locationId}": {
+      "schema": { "$ref": "#/entities/LocationEntry" },
+      "description": "Admin-managed geographical locations"
+    }
+  }
+}
