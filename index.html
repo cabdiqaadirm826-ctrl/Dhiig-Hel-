@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DHIIG HEL — isku xirka dadka dhiigga u baahan iyo dhiig-bixiyeyaasha.">
+<title>DHIIG HEL | Dhiig hel, nolol badbaadi</title>
+<style>
+:root{--red:#c9152b;--dark:#10233f;--blue:#1765a8;--light:#f5f8fc;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:#fff;line-height:1.55}
+header{background:#fff;border-bottom:1px solid #e8edf3;position:sticky;top:0;z-index:5}
+nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;font-size:24px;color:var(--red);text-decoration:none}.brand span{color:var(--blue)}
+nav a.link{color:var(--dark);text-decoration:none;font-weight:700;margin-left:16px}
+.hero{background:linear-gradient(125deg,#fff4f5,#eef6ff);padding:68px 20px}
+.wrap{max-width:1100px;margin:auto}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;margin:0 0 18px}.red{color:var(--red)}
+p.lead{font-size:19px;color:#43546b;max-width:620px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{border:0;border-radius:10px;padding:13px 19px;background:var(--red);color:white;font-weight:800;text-decoration:none;cursor:pointer;display:inline-block}
+.btn.alt{background:var(--dark)}.hero-art{background:white;border:1px solid #f0d9dd;border-radius:24px;padding:32px;text-align:center;box-shadow:0 16px 40px #1a2c4410}
+.drop{font-size:90px;color:var(--red);line-height:1}.hero-art strong{font-size:23px;display:block}
+section{padding:54px 20px}.section-title{text-align:center;font-size:32px;margin:0 0 10px}.sub{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:650px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid #e5eaf0;border-radius:16px;padding:22px;background:#fff}.card h3{margin:0 0 8px}.icon{font-size:30px}
+.panel{background:var(--light);border-radius:18px;padding:26px;margin-top:22px}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}label{font-weight:700;font-size:14px}input,select,textarea{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}
+.full{grid-column:1/-1}.notice{font-size:13px;color:var(--muted)}.results{margin-top:18px}.result{background:#fff;border:1px solid #e1e7ef;border-radius:10px;padding:13px;margin-top:8px}
+footer{background:var(--dark);color:#fff;padding:28px 20px;text-align:center}
+@media(max-width:760px){.hero-grid,.cards{grid-template-columns:1fr}.hero{padding:45px 20px}nav a.link{margin-left:8px;font-size:13px}form{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="#">🩸 DHIIG <span>HEL</span></a><div><a class="link" href="#adeegyada">Adeegyada</a><a class="link" href="#raadi">Raadi dhiig</a><a class="link" href="#diiwaan">Diiwaangeli</a></div></nav></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div><h1>Dhiig hel.<br><span class="red">Nolol badbaadi.</span></h1><p class="lead">DHIIG HEL wuxuu isku xirayaa dadka dhiigga u baahan iyo dadka diyaar u ah inay dhiig ku deeqaan. Is-caawinta bulshada ayaynu fududaynaynaa.</p><div class="actions"><a class="btn" href="#raadi">Raadi dhiig-bixiye</a><a class="btn alt" href="#diiwaan">Noqo dhiig-bixiye</a></div></div><div class="hero-art"><div class="drop">♥</div><strong>Hal deeq, rajo badan</strong><p>Isku xirka bulshada Soomaaliyeed</p></div></div></section>
+<section id="adeegyada"><div class="wrap"><h2 class="section-title">Adeegyada DHIIG HEL</h2><p class="sub">Meel keliya ka bilow raadinta iyo isdiiwaangelinta.</p><div class="cards"><article class="card"><div class="icon">🔎</div><h3>Raadi dhiig</h3><p>Dooro kooxda dhiigga iyo magaalada si aad u aragto xogta ku jirta diiwaanka.</p></article><article class="card"><div class="icon">🩸</div><h3>Diiwaangeli dhiig-bixiye</h3><p>Ku dar xogta xiriirka si dadka u baahan ay kula soo xiriiri karaan.</p></article><article class="card"><div class="icon">🤝</div><h3>Is-caawi</h3><p>La xiriir xarun caafimaad si loo xaqiijiyo baahida iyo ku habboonaanta deeqda.</p></article></div></div></section>
+<section id="raadi"><div class="wrap"><h2 class="section-title">Raadi dhiig-bixiye</h2><p class="sub">Tani waa muuqaalka bilowga ah. Raadinta xogta dadweynaha waxay shaqayn doontaa marka database online lagu xiro.</p><div class="panel"><form id="searchForm"><label>Kooxda dhiigga<select id="blood" required><option value="">Dooro kooxda</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><label>Magaalada<select id="city"><option value="">Dhammaan magaalooyinka</option><option Muqdisho</option><option>Hargeysa</option><option>Boosaaso</option><option>Garoowe</option><option>Kismaayo</option><option>Baydhabo</option><option>Jowhar</option><option>Beledweyne</option><option>Burco</option><option>Berbera</option></select></label><div class="full"><button class="btn" type="submit">Raadi</button></div></form><div class="results" id="searchMessage" aria-live="polite"></div></div></div></section>
+<section id="diiwaan"><div class="wrap"><h2 class="section-title">Noqo dhiig-bixiye</h2><p class="sub">Buuxi foomka si aad isu diiwaangeliso. Xogta foomkan weli lama kaydinayo server; database ayaa tallaabada xigta lagu xiri doonaa.</p><div class="panel"><form id="donorForm"><label>Magaca<input name="name" required maxlength="80" placeholder="Magacaaga"></label><label>Telefoonka<input name="phone" required type="tel" maxlength="25" placeholder="+252..."></label><label>Kooxda dhiigga<select name="blood" required><option value="">Dooro</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><label>Magaalada<input name="city" required maxlength="60" placeholder="Magaalada aad joogto"></label><label class="full">Oggolaansho<input type="checkbox" required style="display:inline;width:auto"> Waan oggolahay in xogtayda lala wadaago dadka u baahan xiriir dhiig-bixiye.</label><div class="full"><button class="btn" type="submit">Gudbi diiwaangelinta</button></div></form><p class="notice">Ha gelin xog caafimaad oo xasaasi ah. Dhiig-bixinta iyo is-waafajinta dhiigga waa in ay xaqiijiyaan xirfadlayaal caafimaad.</p><div id="donorMessage" aria-live="polite"></div></div></div></section>
+</main>
+<footer><strong>DHIIG HEL</strong><br>Dhiig hel, nolol badbaadi.<br><small>Website-ka bilowga ah • Database online wali lama xirin</small></footer>
+<script>
+document.getElementById('searchForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('searchMessage').innerHTML='<div class="result">Database-ka online wali lama xirin. Marka aan ku xirno, halkan waxaa ka soo muuqan doona dhiig-bixiyeyaasha la xaqiijiyey.</div>';});
+document.getElementById('donorForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('donorMessage').innerHTML='<div class="result">Foomka waa la buuxiyey, laakiin xogta lama kaydin. Database online ayaan ku xiri doonaa tallaabada xigta. Ha u qaadan in diiwaangelintu dhammaatay.</div>';});
+</script>
+</body></html>
